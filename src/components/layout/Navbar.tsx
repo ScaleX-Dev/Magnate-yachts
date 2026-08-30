@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -51,8 +52,16 @@ export function Navbar() {
             <Link
               href="/"
               aria-label="Magnate Yachts — home"
-              className="flex items-center gap-3 shrink-0 group"
+              className="flex items-center gap-2.5 shrink-0 group"
             >
+              <Image
+                src="/images/brand/magnate-mark.png"
+                alt=""
+                width={40}
+                height={57}
+                priority
+                className="h-8 md:h-9 w-auto transition-opacity duration-200 group-hover:opacity-80"
+              />
               <span
                 className="text-[22px] md:text-[24px] font-semibold tracking-tight text-white leading-none transition-opacity duration-200 group-hover:opacity-80"
                 style={{ fontFamily: "var(--font-display)" }}

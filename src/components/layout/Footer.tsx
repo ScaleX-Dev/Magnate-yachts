@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MessageCircle } from "lucide-react";
 
 const NAV_LINKS = [
@@ -48,12 +49,21 @@ export function Footer() {
           {/* Brand */}
           <div className="flex flex-col gap-6">
             <div>
-              <span
-                className="block text-[26px] font-semibold text-white leading-none mb-1.5"
-                style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.01em" }}
-              >
-                Magnate
-              </span>
+              <div className="flex items-center gap-2.5 mb-1.5">
+                <Image
+                  src="/images/brand/magnate-mark.png"
+                  alt=""
+                  width={40}
+                  height={57}
+                  className="h-9 w-auto"
+                />
+                <span
+                  className="block text-[26px] font-semibold text-white leading-none"
+                  style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.01em" }}
+                >
+                  Magnate
+                </span>
+              </div>
               <span
                 className="text-[9.5px] font-medium uppercase tracking-[0.28em]"
                 style={{ fontFamily: "var(--font-accent)", color: "rgba(255,255,255,0.22)" }}
