@@ -47,17 +47,10 @@ export async function POST(req: NextRequest) {
     const tripLabel   = (data.get("tripLabel")   as string) ?? "";
     const tripPrice   = (data.get("tripPrice")   as string) ?? "";
     const docs        = (data.get("docs")        as string) ?? "[]";
+    const documentLinksRaw = (data.get("documentLinks") as string) ?? "[]";
 
-    const files = data.getAll("documents") as File[];
-    const attachments = await Promise.all(
-      files
-        .filter(f => f.size > 0)
-        .map(async (file) => ({
-          filename: file.name,
-          content: Buffer.from(await file.arrayBuffer()),
-          contentType: file.type || "application/octet-stream",
-        }))
-    );
+    let documentLinks: { name: string; url: string }[] = [];
+    try { documentLinks = JSON.parse(documentLinksRaw); } catch { /* empty */ }
 
     const ALL_DOCS = [
       "Vessel registration",
@@ -140,12 +133,12 @@ export async function POST(req: NextRequest) {
 
     const docsSection = section("Documents ready", docChecklist);
 
-    const uploadSection = attachments.length > 0 ? section(
-      `Uploaded files (${attachments.length})`,
-      attachments.map(a => `
+    const uploadSection = documentLinks.length > 0 ? section(
+      `Uploaded files (${documentLinks.length})`,
+      documentLinks.map(d => `
         <tr>
           <td style="padding:7px 0;border-bottom:1px solid #f0ede8;">
-            <span style="font-size:13px;color:#1a1a1a;">&#128206; ${a.filename}</span>
+            <a href="${d.url}" style="font-size:13px;color:#C4924A;text-decoration:none;">&#128206; ${d.name}</a>
           </td>
         </tr>`).join("")
     ) : "";
@@ -237,7 +230,6 @@ export async function POST(req: NextRequest) {
       replyTo:     email,
       subject,
       html,
-      attachments,
     });
 
     // ── WhatsApp notification (server-side, no documents) ─────────
@@ -267,9 +259,9 @@ export async function POST(req: NextRequest) {
       "NIL list / stores list", "Medical clearance / health docs",
     ];
     ALL_DOC_LABELS.forEach(d => waLines.push(`${checkedDocs.includes(d) ? "✅" : "❌"} ${d}`));
-    if (attachments.length > 0) {
+    if (documentLinks.length > 0) {
       waLines.push(``);
-      waLines.push(`📎 ${attachments.length} document(s) attached to email`);
+      waLines.push(`📎 ${documentLinks.length} document(s) — links in email`);
     }
     waLines.push(``);
     waLines.push(`_Submitted ${submittedAt} (SL time)_`);

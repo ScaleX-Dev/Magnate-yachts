@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { upload } from "@vercel/blob/client";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Flag, ArrowRight, Check, CheckCircle2, MessageCircle, CreditCard,
@@ -246,7 +247,7 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
   const openWhatsApp = () =>
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${buildWhatsAppMsg()}`, "_blank", "noopener,noreferrer");
 
-  /* ── API submit (sends email with attachments) ──────────────────── */
+  /* ── API submit (sends email with document links) ────────────────── */
   const postBooking = async () => {
     const fd = new FormData();
     fd.append("vesselName",  vessel.name);
@@ -264,7 +265,18 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
     fd.append("tripLabel",   tripLabel);
     fd.append("tripPrice",   tripPrice ?? "");
     fd.append("docs",        JSON.stringify(CLEARANCE_DOCS.filter(d => docs.includes(d.slug)).map(d => d.label)));
-    uploads.forEach(f => fd.append("documents", f));
+
+    const uploadedDocs = await Promise.all(
+      uploads.map(async (file) => {
+        const blob = await upload(file.name, file, {
+          access: "public",
+          handleUploadUrl: "/api/upload",
+        });
+        return { name: file.name, url: blob.url };
+      })
+    );
+    fd.append("documentLinks", JSON.stringify(uploadedDocs));
+
     const res = await fetch("/api/booking", { method: "POST", body: fd });
     if (!res.ok) throw new Error("Email send failed");
   };
@@ -359,7 +371,7 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
                   <p className="text-[13.5px] text-white/40 leading-relaxed mb-8" style={{ fontFamily: "var(--font-body)" }}>
                     Clearance fees are settled on arrival in Galle — no upfront payment required. We&apos;ll confirm your slot and send a document checklist to <strong className="text-white/60">{contact.email}</strong> once confirmed.
                     {submitChannel === "email" && uploads.length > 0 && (
-                      <span> Your uploaded documents have been attached to the email.</span>
+                      <span> Your uploaded documents have been included as links in the email.</span>
                     )}
                   </p>
                 </>
