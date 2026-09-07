@@ -6,7 +6,7 @@ import { upload } from "@vercel/blob/client";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Flag, ArrowRight, Check, CheckCircle2, MessageCircle, CreditCard,
-  UploadCloud, X, Paperclip, Mail, Plus, Minus,
+  UploadCloud, X, Paperclip, Mail, Plus, Minus, LoaderCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
@@ -832,7 +832,7 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
                         className="group w-full flex items-center justify-center gap-3 py-4 rounded-xl text-white text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none"
                         style={{ fontFamily: "var(--font-body)", background: "var(--color-amber)" }}
                       >
-                        <Mail size={18} />
+                        {submitting ? <LoaderCircle size={18} className="animate-spin" /> : <Mail size={18} />}
                         {submitting ? "Sending…" : "Send enquiry by email"}
                         {!submitting && <ArrowRight size={14} className="opacity-60 transition-transform duration-200 group-hover:translate-x-1" />}
                       </button>
@@ -843,7 +843,7 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
                         className="group w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl border border-white/[0.1] text-white/50 text-[13px] font-medium hover:border-[#25D366]/40 hover:text-[#25D366]/80 transition-all duration-200 disabled:opacity-60 disabled:pointer-events-none"
                         style={{ fontFamily: "var(--font-body)" }}
                       >
-                        <MessageCircle size={15} />
+                        {submitting ? <LoaderCircle size={15} className="animate-spin" /> : <MessageCircle size={15} />}
                         {submitting ? "Sending…" : "Send on WhatsApp instead"}
                       </button>
                     </div>
@@ -869,7 +869,7 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
                         className="group w-full flex items-center justify-center gap-3 py-4 rounded-xl text-white text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none"
                         style={{ fontFamily: "var(--font-body)", background: "var(--color-amber)" }}
                       >
-                        <Mail size={18} />
+                        {submitting ? <LoaderCircle size={18} className="animate-spin" /> : <Mail size={18} />}
                         {submitting ? "Sending…" : "Send enquiry by email"}
                         {!submitting && <ArrowRight size={14} className="opacity-60 transition-transform duration-200 group-hover:translate-x-1" />}
                       </button>
@@ -880,7 +880,7 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
                         className="group w-full flex items-center justify-center gap-2.5 py-3.5 rounded-xl border border-white/[0.1] text-white/50 text-[13px] font-medium hover:border-[#25D366]/40 hover:text-[#25D366]/80 transition-all duration-200 disabled:opacity-60 disabled:pointer-events-none"
                         style={{ fontFamily: "var(--font-body)" }}
                       >
-                        <MessageCircle size={15} />
+                        {submitting ? <LoaderCircle size={15} className="animate-spin" /> : <MessageCircle size={15} />}
                         {submitting ? "Sending…" : "Discuss on WhatsApp instead"}
                       </button>
                     </div>
@@ -923,7 +923,7 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
                         className="group w-full flex items-center justify-center gap-3 py-4 rounded-xl text-white text-[14px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-12px_rgba(0,112,186,0.45)] active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none"
                         style={{ fontFamily: "var(--font-body)", background: "#0070BA" }}
                       >
-                        <CreditCard size={17} />
+                        {submitting ? <LoaderCircle size={17} className="animate-spin" /> : <CreditCard size={17} />}
                         {submitting ? "Sending…" : `Pay ${tripPrice} via PayPal`}
                         {!submitting && <ArrowRight size={14} className="opacity-60 transition-transform duration-200 group-hover:translate-x-1" />}
                       </button>
@@ -937,7 +937,7 @@ export function ClearanceBookingForm({ initialTrip }: { initialTrip?: string }) 
                           className="group flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl border border-white/[0.1] text-white/50 text-[13px] font-medium hover:border-[var(--color-amber)]/40 hover:text-[var(--color-amber)]/80 transition-all duration-200 disabled:opacity-60 disabled:pointer-events-none"
                           style={{ fontFamily: "var(--font-body)" }}
                         >
-                          <Mail size={15} />
+                          {submitting ? <LoaderCircle size={15} className="animate-spin" /> : <Mail size={15} />}
                           {submitting ? "Sending…" : "Send details by email"}
                         </button>
                         <button
