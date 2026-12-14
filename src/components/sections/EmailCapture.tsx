@@ -7,10 +7,26 @@ export function EmailCapture() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setSubmitted(true);
+    if (!email || sending) return;
+    setSending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "notes", email }),
+      });
+      if (!res.ok) throw new Error("send failed");
+      setSubmitted(true);
+    } catch {
+      setError("That didn't go through — please try again.");
+    }
+    setSending(false);
   };
 
   return (
@@ -44,11 +60,15 @@ export function EmailCapture() {
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[var(--color-navy)] text-white text-sm font-medium hover:bg-[var(--color-navy-dark)] transition-colors whitespace-nowrap"
+                  disabled={sending}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[var(--color-navy)] text-white text-sm font-medium hover:bg-[var(--color-navy-dark)] disabled:opacity-50 transition-colors whitespace-nowrap"
                 >
-                  Send it across <ArrowRight size={14} />
+                  {sending ? "Sending…" : <>Send it across <ArrowRight size={14} /></>}
                 </button>
               </form>
+            )}
+            {!submitted && error && (
+              <p role="alert" className="mt-2 text-sm text-red-600">{error}</p>
             )}
           </div>
 

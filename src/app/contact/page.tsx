@@ -33,9 +33,21 @@ export default function ContactPage() {
     defaultValues: { enquiryType: "clearance" },
   });
 
-  const onSubmit = async (_data: FormData) => {
-    await new Promise(r => setTimeout(r, 600));
-    setSubmitted(true);
+  const [sendError, setSendError] = useState("");
+
+  const onSubmit = async (data: FormData) => {
+    setSendError("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "contact", ...data }),
+      });
+      if (!res.ok) throw new Error("send failed");
+      setSubmitted(true);
+    } catch {
+      setSendError("Sorry — your message didn't go through. Please try again, or email us directly at info@magnateyachts.com.");
+    }
   };
 
   return (
@@ -179,6 +191,10 @@ export default function ContactPage() {
                   {isSubmitting ? "Sending…" : "Send enquiry"}
                   {!isSubmitting && <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />}
                 </button>
+
+                {sendError && (
+                  <p role="alert" className="text-sm text-red-600">{sendError}</p>
+                )}
               </form>
             )}
           </div>
